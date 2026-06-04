@@ -1,0 +1,34 @@
+DEPLOY TO VERCEL — and fix "landing page not showing" + "can't register"
+=========================================================================
+
+WHY THE LANDING PAGE WASN'T SHOWING
+The previous bundle put files in a /public subfolder. If Vercel isn't told to
+use it, it serves the wrong place. This bundle is FLAT: index.html (the landing
+page) is at the TOP level, so it always serves at "/". 
+
+DEPLOY (drag-and-drop, simplest):
+1. Unzip. You'll see index.html, vercel.json, and an app/ folder at the top.
+2. Vercel CLI:  install Node, then in THIS folder run:
+      npm i -g vercel
+      vercel         (accept defaults)
+      vercel --prod
+   OR GitHub: upload THESE files (index.html at the repo root) and import.
+3. Framework Preset: Other. Build command: EMPTY. Output dir: leave default.
+4. Visit your URL → you should see the Inkwell LANDING page.
+   The app is at  your-url/app/
+
+WHY USERS CAN'T REGISTER / LOG IN  (important)
+Registration talks to your BACKEND server, which isn't connected yet.
+You MUST:
+  1) Deploy the backend (inkwell-supabase.zip → see its SETUP.md). You'll get a
+     URL like https://inkwell-backend.yourname.workers.dev
+  2) Put that URL in THREE places, then redeploy:
+     • index.html            → const API_BASE = "...";
+     • app/index.html        → const DEFAULT_API_BASE = "...";
+     • app/inkwell-ai.html   → const DEFAULT_API_BASE = "...";
+Until the backend URL is set, the course works but login/payments cannot.
+
+IF YOU STILL SEE AN OLD VERSION after deploying:
+Your browser cached the old app. Clear site data for the URL (or open in a
+private/incognito window), then reload. The app's service worker is scoped to
+/app only, so the landing page itself is never cached.
